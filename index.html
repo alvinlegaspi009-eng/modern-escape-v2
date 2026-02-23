@@ -1,67 +1,596 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Modern Escape V2</title>
-
   <style>
+    :root{
+      --bg1:#081424; --bg2:#0b2a3a;
+      --panel:rgba(255,255,255,.06);
+      --panel2:rgba(255,255,255,.10);
+      --text:#eaf2ff; --muted:rgba(234,242,255,.65);
+      --line:rgba(255,255,255,.10);
+      --accent:#3b82f6; --accent2:#22c55e;
+      --danger:#ef4444;
+      --shadow: 0 24px 70px rgba(0,0,0,.45);
+      --r:18px;
+      --btnR:999px;
+      --max: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
     body{
       margin:0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg,#0f172a,#1e293b);
-      color:white;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1100px 700px at 15% 10%, rgba(59,130,246,.18), transparent 60%),
+                  radial-gradient(900px 600px at 85% 30%, rgba(34,197,94,.14), transparent 55%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100%;
       display:flex;
-      justify-content:center;
       align-items:center;
-      height:100vh;
+      justify-content:center;
+      padding:28px 16px;
     }
-
     .card{
-      background: rgba(255,255,255,0.05);
+      width:min(var(--max), 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05));
+      border:1px solid var(--line);
+      border-radius: calc(var(--r) + 6px);
+      box-shadow: var(--shadow);
+      overflow:hidden;
       backdrop-filter: blur(10px);
-      padding:40px;
-      border-radius:20px;
-      text-align:center;
-      box-shadow:0 20px 40px rgba(0,0,0,0.4);
-      width:90%;
-      max-width:400px;
     }
-
-    h1{
-      margin-bottom:10px;
+    .top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:18px 18px;
+      border-bottom:1px solid var(--line);
+      background: rgba(0,0,0,.10);
     }
-
-    button{
-      margin-top:20px;
-      padding:12px 20px;
-      border:none;
-      border-radius:12px;
-      font-size:16px;
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: rgba(255,255,255,.10);
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+    .title{font-weight:800; font-size:16px; line-height:1.1}
+    .subtitle{font-size:12px; color:var(--muted); margin-top:2px}
+    .pillRow{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:8px 12px;
+      border-radius: var(--btnR);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      font-size:12px;
+      display:flex; gap:8px; align-items:center;
+      user-select:none;
+    }
+    .pill b{font-size:12px}
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.07);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius: var(--btnR);
       cursor:pointer;
-      background:#3b82f6;
-      color:white;
-      transition:0.2s;
+      font-weight:700;
+      letter-spacing:.2px;
+      transition: transform .06s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .btn:hover{background: rgba(255,255,255,.10)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      background: rgba(59,130,246,.22);
+      border-color: rgba(59,130,246,.45);
+    }
+    .btn.primary:hover{background: rgba(59,130,246,.30)}
+    .btn.good{
+      background: rgba(34,197,94,.20);
+      border-color: rgba(34,197,94,.42);
+    }
+    .btn.good:hover{background: rgba(34,197,94,.28)}
+    .btn.danger{
+      background: rgba(239,68,68,.18);
+      border-color: rgba(239,68,68,.42);
+    }
+    .btn.danger:hover{background: rgba(239,68,68,.26)}
+
+    .grid{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:16px;
+      padding:16px;
+    }
+    @media (max-width: 880px){
+      .grid{grid-template-columns:1fr}
     }
 
-    button:hover{
-      transform:scale(1.05);
+    .panel{
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      border-radius: var(--r);
+      padding:14px;
     }
+    .panel h3{
+      margin:0 0 10px 0;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+    .muted{color:var(--muted); font-size:12px; line-height:1.4}
+
+    .tabs{
+      display:flex; gap:10px; flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .tab{
+      padding:9px 12px;
+      border-radius: var(--btnR);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      cursor:pointer;
+      font-weight:700;
+      font-size:12px;
+      user-select:none;
+    }
+    .tab.active{
+      background: rgba(59,130,246,.20);
+      border-color: rgba(59,130,246,.45);
+    }
+
+    .items{
+      margin-top:12px;
+      display:grid;
+      gap:10px;
+      max-height: 520px;
+      overflow:auto;
+      padding-right:4px;
+    }
+    .item{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      border-radius: var(--r);
+      padding:12px;
+      display:grid;
+      gap:8px;
+    }
+    .itemTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .itemName{font-weight:800}
+    .itemDesc{font-size:12px; color:var(--muted); line-height:1.35}
+    .price{font-size:12px; color:rgba(234,242,255,.8)}
+    .row{
+      display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    }
+    .mini{
+      font-size:11px;
+      color:rgba(234,242,255,.75);
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      padding:6px 10px;
+      border-radius: var(--btnR);
+    }
+
+    .storyBox{
+      display:grid;
+      gap:12px;
+    }
+    .storyHeader{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .chapterTitle{
+      font-size:16px;
+      font-weight:900;
+      letter-spacing:.3px;
+    }
+    .progress{
+      height:10px;
+      width:260px;
+      max-width:100%;
+      background: rgba(255,255,255,.08);
+      border:1px solid var(--line);
+      border-radius:999px;
+      overflow:hidden;
+    }
+    .bar{height:100%; width:0%; background: rgba(59,130,246,.70)}
+    .dialog{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      border-radius: var(--r);
+      padding:14px;
+      min-height: 150px;
+      display:grid;
+      gap:10px;
+    }
+    .who{font-weight:900; font-size:12px; letter-spacing:.3px; color:rgba(234,242,255,.8)}
+    .lineText{font-size:14px; line-height:1.45}
+    .storyBtns{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-start;
+    }
+
+    .hint{
+      margin-top:10px;
+      border-left:3px solid rgba(59,130,246,.65);
+      padding-left:10px;
+    }
+
+    /* small toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:18px;
+      background: rgba(0,0,0,.75);
+      border:1px solid rgba(255,255,255,.12);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:12px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.35);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show{opacity:1; transform:translateX(-50%) translateY(-2px)}
   </style>
 </head>
-<body>
 
-  <div class="card">
-    <h1>Modern Escape V2</h1>
-    <p>Strategic Empire Edition</p>
-    <button onclick="startGame()">Start Game</button>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="top">
+        <div class="brand">
+          <div class="logo">ME</div>
+          <div>
+            <div class="title">Modern Escape V2</div>
+            <div class="subtitle">Home-escape style • Build & upgrade • Story chapters</div>
+          </div>
+        </div>
+
+        <div class="pillRow">
+          <div class="pill">💰 Money: <b id="moneyText">∞</b></div>
+          <button class="btn primary" id="btnDaily">Daily Reward</button>
+          <button class="btn" id="btnStory">Story</button>
+          <button class="btn good" id="btnNext">Next Step</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <!-- LEFT: BUILD / ITEMS -->
+        <div class="panel">
+          <h3>Build & Design</h3>
+          <div class="muted">
+            Choose a category, then <b>Place</b> an item. Click again to <b>Upgrade</b>.
+            <div class="hint muted">Tip: This works on laptop — just click.</div>
+          </div>
+
+          <div class="tabs" id="tabs"></div>
+          <div class="items" id="items"></div>
+        </div>
+
+        <!-- RIGHT: STORY -->
+        <div class="panel storyBox">
+          <div class="storyHeader">
+            <div>
+              <div class="chapterTitle" id="chapterTitle">Chapter 1 • The Quiet Apartment</div>
+              <div class="muted" id="chapterSub">Goal: place 3 items to unlock the next chapter.</div>
+            </div>
+            <div class="progress" aria-label="chapter progress">
+              <div class="bar" id="progressBar"></div>
+            </div>
+          </div>
+
+          <div class="dialog">
+            <div class="who" id="who">NARRATOR</div>
+            <div class="lineText" id="lineText">You feel it: a bigger story is starting. Place items to shape your home—and your future.</div>
+          </div>
+
+          <div class="storyBtns">
+            <button class="btn" id="btnBack">Back</button>
+            <button class="btn primary" id="btnContinue">Continue</button>
+          </div>
+
+          <div class="muted">
+            Chapters planned: <b>50</b>. This demo already supports 50 chapters (auto-generated).
+            We can customize every chapter later.
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <script>
-    function startGame(){
-      alert("V2 Engine Coming Next Step 🚀");
-    }
-  </script>
+  <div class="toast" id="toast">Saved</div>
 
+<script>
+/* ========= SIMPLE HOME-ESCAPE STYLE CORE =========
+   - Infinite money (requested)
+   - Place / Upgrade loop
+   - 50 chapters story scaffold
+   - Simple gating: each chapter needs N placements/upgrades
+================================================= */
+
+const state = {
+  money: Infinity,
+  nav: "build",
+  tab: "Seating",
+  placed: {}, // key -> level
+  totalPlacedActions: 0, // counts place or upgrade actions
+  chapter: 1,
+  storyIndex: 0,
+};
+
+const CATEGORIES = [
+  { name: "Seating", items: [
+    { key:"cloud_sofa", name:"Cloud Sofa", desc:"Soft, low-profile sofa with clean lines.", cost:720, max:3 },
+    { key:"minimal_armchair", name:"Minimal Armchair", desc:"A sleek chair for reading and thinking.", cost:680, max:3 },
+    { key:"accent_ottoman", name:"Accent Ottoman", desc:"A small comfort upgrade that looks premium.", cost:420, max:3 },
+  ]},
+  { name: "Lighting", items: [
+    { key:"warm_lamp", name:"Warm Floor Lamp", desc:"Cozy light that makes any room feel safe.", cost:520, max:3 },
+    { key:"pendant_light", name:"Pendant Light", desc:"Modern ceiling glow with soft diffusion.", cost:860, max:3 },
+    { key:"neon_strip", name:"Mood LED Strip", desc:"Color vibes for late-night focus.", cost:310, max:3 },
+  ]},
+  { name: "Tech", items: [
+    { key:"smart_tv", name:"Smart TV", desc:"Movie nights + motivation boosts.", cost:1200, max:3 },
+    { key:"console", name:"Game Console", desc:"Fun now, strategy later.", cost:1400, max:3 },
+    { key:"robot_vac", name:"Robot Vacuum", desc:"A tiny helper that saves your time.", cost:980, max:3 },
+  ]},
+  { name: "Decor", items: [
+    { key:"plant", name:"Indoor Plant", desc:"Instant life. Instant calm.", cost:240, max:3 },
+    { key:"art_frame", name:"Wall Art Frame", desc:"A statement piece with quiet confidence.", cost:460, max:3 },
+    { key:"rug", name:"Soft Area Rug", desc:"Texture that ties the room together.", cost:610, max:3 },
+  ]},
+];
+
+const $ = (id)=>document.getElementById(id);
+
+function moneyText(){
+  return state.money === Infinity ? "∞" : state.money.toLocaleString();
+}
+
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toast._tm);
+  toast._tm = setTimeout(()=>t.classList.remove("show"), 900);
+}
+
+function setTabs(){
+  const tabs = $("tabs");
+  tabs.innerHTML = "";
+  CATEGORIES.forEach(cat=>{
+    const b = document.createElement("button");
+    b.className = "tab" + (state.tab===cat.name ? " active": "");
+    b.textContent = cat.name;
+    b.onclick = ()=>{ state.tab = cat.name; renderItems(); setTabs(); };
+    tabs.appendChild(b);
+  });
+}
+
+function renderItems(){
+  const box = $("items");
+  box.innerHTML = "";
+
+  const cat = CATEGORIES.find(c=>c.name===state.tab);
+  cat.items.forEach(it=>{
+    const level = state.placed[it.key] || 0;
+    const isPlaced = level > 0;
+    const isMax = level >= it.max;
+
+    const el = document.createElement("div");
+    el.className = "item";
+
+    const top = document.createElement("div");
+    top.className = "itemTop";
+
+    const left = document.createElement("div");
+    const nm = document.createElement("div");
+    nm.className = "itemName";
+    nm.textContent = it.name + (isPlaced ? ` (Lv ${level})` : "");
+    const ds = document.createElement("div");
+    ds.className = "itemDesc";
+    ds.textContent = it.desc;
+    left.appendChild(nm); left.appendChild(ds);
+
+    const btn = document.createElement("button");
+    btn.className = "btn primary";
+    btn.textContent = isMax ? "Maxed" : (isPlaced ? "Upgrade" : "Place");
+    btn.disabled = isMax;
+    btn.onclick = ()=>doPlaceOrUpgrade(it);
+
+    top.appendChild(left);
+    top.appendChild(btn);
+
+    const row = document.createElement("div");
+    row.className = "row";
+    const p = document.createElement("div");
+    p.className = "price";
+    p.textContent = `Cost: ₱${it.cost.toLocaleString()}`;
+    const tag = document.createElement("div");
+    tag.className = "mini";
+    tag.textContent = isPlaced ? (isMax ? "Complete" : "Placed") : "Not placed";
+    row.appendChild(p);
+    row.appendChild(tag);
+
+    el.appendChild(top);
+    el.appendChild(row);
+
+    box.appendChild(el);
+  });
+
+  updateHUD();
+}
+
+function doPlaceOrUpgrade(item){
+  const level = state.placed[item.key] || 0;
+  if(level >= item.max) return;
+
+  // Infinite money requested; still keep cost text for game feel.
+  state.placed[item.key] = level + 1;
+  state.totalPlacedActions++;
+
+  toast(level === 0 ? "Placed!" : "Upgraded!");
+  updateChapterProgress();
+  renderItems();
+}
+
+function updateHUD(){
+  $("moneyText").textContent = moneyText();
+}
+
+function chapterGoal(ch){
+  // Gradually increases effort: starts easy, becomes longer.
+  // Example: Ch1 needs 3 actions, Ch2 needs 4, ... capped a bit.
+  return Math.min(3 + Math.floor((ch-1)*0.35), 12);
+}
+
+function buildStory(){
+  // 50 chapters scaffold (you asked long like 50)
+  const chapters = [];
+  for(let c=1;c<=50;c++){
+    const goal = chapterGoal(c);
+    chapters.push({
+      title: `Chapter ${c} • ${chapterName(c)}`,
+      sub: `Goal: complete ${goal} build actions to unlock the next chapter.`,
+      lines: chapterLines(c)
+    });
+  }
+  return chapters;
+}
+
+function chapterName(c){
+  const names = [
+    "The Quiet Apartment","First Light","A Better Routine","The Neighbor’s Knock","Keys to Tomorrow",
+    "Island Reset","The Planner","A Small Promotion","The Hidden Receipt","The First Upgrade",
+    "Fashion Glow-Up","A New Friend","The Studio Idea","Mirror of Confidence","The Runway Moment",
+    "Business Empire","The Contract","A Risky Deal","The Rival","Systems & Strategy",
+    "Luxury Drift","The Penthouse View","The Invitation","The Silent Investor","The Big Reveal",
+  ];
+  // Fill beyond list with a pattern
+  if(c<=names.length) return names[c-1];
+  return `New Horizon ${c-names.length}`;
+}
+
+function chapterLines(c){
+  // short cinematic lines; we can rewrite later into a full story arc.
+  const goal = chapterGoal(c);
+  return [
+    ["NARRATOR", `You’re on Chapter ${c}. Small choices shape big outcomes.`],
+    ["YOU", `I need to improve this place… and my life.`],
+    ["NARRATOR", `Build ${goal} times to move forward. Each upgrade is a step.`],
+  ];
+}
+
+const STORY = buildStory();
+
+function currentChapterData(){
+  return STORY[state.chapter-1];
+}
+
+function updateChapterUI(){
+  const ch = currentChapterData();
+  $("chapterTitle").textContent = ch.title;
+  $("chapterSub").textContent = ch.sub;
+
+  // progress = actions completed toward this chapter's goal
+  const goal = chapterGoal(state.chapter);
+  const done = state._chapterStartActions ? (state.totalPlacedActions - state._chapterStartActions) : 0;
+  const pct = Math.max(0, Math.min(100, (done/goal)*100));
+  $("progressBar").style.width = pct + "%";
+}
+
+function showStoryLine(){
+  const ch = currentChapterData();
+  const idx = Math.max(0, Math.min(ch.lines.length-1, state.storyIndex));
+  const [who, line] = ch.lines[idx];
+  $("who").textContent = who;
+  $("lineText").textContent = line;
+  updateChapterUI();
+}
+
+function updateChapterProgress(){
+  // initialize chapter start count if missing
+  if(state._chapterStartActions == null) state._chapterStartActions = state.totalPlacedActions;
+
+  const goal = chapterGoal(state.chapter);
+  const done = state.totalPlacedActions - state._chapterStartActions;
+
+  if(done >= goal){
+    // unlock next chapter
+    if(state.chapter < 50){
+      state.chapter++;
+      state.storyIndex = 0;
+      state._chapterStartActions = state.totalPlacedActions;
+      toast("Chapter unlocked!");
+      showStoryLine();
+    } else {
+      toast("All chapters complete!");
+    }
+  } else {
+    updateChapterUI();
+  }
+}
+
+function wireButtons(){
+  $("btnDaily").onclick = ()=>toast("Daily reward claimed! (Money is already ∞)");
+  $("btnNext").onclick = ()=>{
+    toast("Next step: build to unlock story!");
+    $("btnStory").click();
+  };
+  $("btnStory").onclick = ()=>{
+    // just bring attention to story panel
+    toast("Story opened");
+    showStoryLine();
+  };
+  $("btnBack").onclick = ()=>{
+    state.storyIndex = Math.max(0, state.storyIndex - 1);
+    showStoryLine();
+  };
+  $("btnContinue").onclick = ()=>{
+    const ch = currentChapterData();
+    if(state.storyIndex < ch.lines.length - 1){
+      state.storyIndex++;
+      showStoryLine();
+    } else {
+      toast("Build to continue the chapter!");
+    }
+  };
+}
+
+function init(){
+  setTabs();
+  renderItems();
+  wireButtons();
+
+  // chapter start baseline
+  state._chapterStartActions = state.totalPlacedActions;
+  showStoryLine();
+}
+
+init();
+</script>
 </body>
 </html>

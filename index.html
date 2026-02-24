@@ -300,6 +300,24 @@
             <div class="progress" aria-label="chapter progress">
               <div class="bar" id="progressBar"></div>
             </div>
+
+            </div>  <!-- closes storyHeader -->
+
+<!-- ROOM PREVIEW HERE -->
+<div class="roomWrap">
+  <div class="roomTitle">Room Preview</div>
+
+  <div id="roomPreview" class="roomPreview">
+    <div class="roomHint">Place items to decorate your room ✨</div>
+
+    <div id="visSofa" class="roomItem sofa hidden">SOFA</div>
+    <div id="visChair" class="roomItem chair hidden">CHAIR</div>
+    <div id="visOttoman" class="roomItem ottoman hidden">OTTOMAN</div>
+
+</div>
+
+<div class="dialog">
+  
           </div>
 
           <div class="dialog">
@@ -419,7 +437,7 @@ function renderItems(){
     btn.className = "btn primary";
     btn.textContent = isMax ? "Maxed" : (isPlaced ? "Upgrade" : "Place");
     btn.disabled = isMax;
-    btn.onclick = ()=>doPlaceOrUpgrade(it);
+    btn.onclick = ()=>handleItemClick(it);
 
     top.appendChild(left);
     top.appendChild(btn);
@@ -455,6 +473,9 @@ function doPlaceOrUpgrade(item){
   toast(level === 0 ? "Placed!" : "Upgraded!");
   updateChapterProgress();
   renderItems();
+
+  updateChapterUI();
+syncRoomPreview();
 }
 
 function updateHUD(){
@@ -590,6 +611,20 @@ function init(){
   showStoryLine();
 }
 
+function syncRoomPreview(){
+  const sofaEl = document.getElementById("visSofa");
+  const chairEl = document.getElementById("visChair");
+  const ottEl = document.getElementById("visOttoman");
+
+  const sofaLevel  = state.placed["sofa"] || 0;
+  const chairLevel = state.placed["chair"] || 0;
+  const ottLevel   = state.placed["ottoman"] || 0;
+
+  if(sofaEl)  sofaEl.classList.toggle("hidden", sofaLevel <= 0);
+  if(chairEl) chairEl.classList.toggle("hidden", chairLevel <= 0);
+  if(ottEl)   ottEl.classList.toggle("hidden", ottLevel <= 0);
+}
+  
 init();
 </script>
 </body>
